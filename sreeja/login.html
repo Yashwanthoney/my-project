@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Login</title>
+    <script>
+        function login() {
+            const username = document.getElementById("username").value;
+            const password = document.getElementById("password").value;
+
+            // Dummy faculty data (Replace with server-side authentication)
+            const facultyData = {
+                "faculty1": { password: "pass123", subjects: ["Math", "Science"] },
+                "faculty2": { password: "admin456", subjects: ["History", "Physics"] }
+            };
+
+            if (facultyData[username] && facultyData[username].password === password) {
+                localStorage.setItem("facultySubjects", JSON.stringify(facultyData[username].subjects));
+                localStorage.setItem("facultyUser", username); // Save user session
+                window.location.href = "dashboard.html"; // Redirect to the dashboard
+            } else {
+                alert("Invalid credentials!");
+            }
+        }
+    </script>
+</head>
+<body>
+    <h2>Faculty Login</h2>
+    <input type="text" id="username" placeholder="Enter username" required>
+    <input type="password" id="password" placeholder="Enter password" required>
+    <button onclick="login()">Login</button>
+</body>
+</html>
